@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Retro - Camisetas de Fútbol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c41e3a;
+            --secondary: #1a1a2e;
+            --accent: #ffd700;
+            --light: #f8f9fa;
+            --text-dark: #2d2d2d;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: var(--secondary);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 80px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .cta {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: var(--secondary);
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cta:hover {
+            background: white;
+        }
+
+        .section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 250px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .card-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-category {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-name {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #25d366;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+        }
+
+        .contact {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo-text">FC Retro</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#jugador">Versión Jugador</a></li>
+                <li><a href="#retro">Versión Retro</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div>
+            <h1>Camisetas de Fútbol</h1>
+            <p>✅ Versión Fan: $30.000 ARS | ✅ Versión Jugador: $35.000 ARS | ✅ Retro: $40.000 ARS</p>
+            <a href="#jugador" class="cta">Ver Colección</a>
+        </div>
+    </section>
+
+    <section class="section" id="jugador">
+        <div class="section-title">
+            <h2>Versión Jugador</h2>
+            <p>Precio: $35.000 ARS | 2 camisetas de Argentina</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">Camiseta Argentina 50 Aniversario</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Jugador</p>
+                    <h3 class="card-name">Argentina 50 Aniversario</h3>
+                    <p class="card-price">$35.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Argentina 50 Aniversario Versión Jugador" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta Argentina 2026/27</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Jugador</p>
+                    <h3 class="card-name">Argentina 2026/27</h3>
+                    <p class="card-price">$35.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Argentina 2026/27 Versión Jugador" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="retro">
+        <div class="section-title">
+            <h2>Versión Retro</h2>
+            <p>Precio: $40.000 ARS | Todas las demás camisetas</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">Camiseta Boca Juniors Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">Boca Juniors</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Boca Juniors Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta River Plate Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">River Plate</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de River Plate Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta Real Madrid Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">Real Madrid</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Real Madrid Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta Barcelona x Travis Scott Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">Barcelona x Travis Scott</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Barcelona x Travis Scott Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta Barcelona Centenario Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">Barcelona Centenario</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Barcelona Centenario Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">Camiseta Deportivo La Coruña Retro</div>
+                <div class="card-info">
+                    <p class="card-category">Versión Retro</p>
+                    <h3 class="card-name">Deportivo La Coruña</h3>
+                    <p class="card-price">$40.000 ARS</p>
+                    <a href="https://wa.me/5492984310292?text=Hola! Quiero comprar la camiseta de Deportivo La Coruña Versión Retro" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <h2>Contacto</h2>
+        <p>Seguinos para más novedades de FC Retro!</p>
+        <p>WhatsApp: +54 9 2984 310292</p>
+    </section>
+
+    <footer>
+        <p>© 2026 FC Retro - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
